@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ნინისთვის 🎁</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts ქართული ტიპოგრაფიისთვის -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Noto+Serif+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ძირითადი სტილები, თბილი პასტელური და ხავერდოვანი გრადიენტები */
+        :root {
+            --bg-velvet: #1a0f1f;
+            --bg-rose: #2d162c;
+            --gold-soft: #f5d08a;
+            --pink-blush: #f9a8d4;
+        }
+
+        body {
+            font-family: 'Noto Sans Georgian', sans-serif;
+            background: radial-gradient(circle at 20% 15%, #3b1936 0%, #1d1024 48%, #0f0714 100%);
+            color: #fff7f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .serif-ka {
+            font-family: 'Noto Serif Georgian', serif;
+        }
+
+        /* Glassmorphism ბარათი თბილი ოქროსფერ-ვარდისფერი ელფერით */
+        .luxury-card {
+            background: linear-gradient(145deg, rgba(255, 240, 245, 0.09) 0%, rgba(255, 228, 235, 0.04) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(249, 168, 212, 0.22);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .soft-pill {
+            background: rgba(255, 241, 242, 0.09);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 207, 232, 0.22);
+        }
+
+        /* ანიმაციები */
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.35; }
+            50% { transform: translateY(-16px) scale(1.15); opacity: 0.9; }
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 25px rgba(245, 208, 138, 0.45), 0 0 50px rgba(244, 114, 182, 0.25);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 38px rgba(245, 208, 138, 0.75), 0 0 70px rgba(244, 114, 182, 0.45);
+            }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-seal {
+            animation: pulseSeal 3s infinite ease-in-out;
+        }
+
+        .animate-gentle-float {
+            animation: gentleFloat 4s infinite ease-in-out;
+        }
+
+        /* სანთლის ალის ანიმაცია */
+        @keyframes flameFlicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: translateX(-50%) scale(1.07, 0.94) rotate(2deg); opacity: 0.92; }
+            50% { transform: translateX(-50%) scale(0.95, 1.06) rotate(-1deg); opacity: 1; }
+            75% { transform: translateX(-50%) scale(1.04, 0.96) rotate(3deg); opacity: 0.95; }
+        }
+
+        .candle-flame {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(ellipse at bottom, #fffbeb 15%, #fde047 48%, #f97316 85%, transparent 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 18px #fde047, 0 0 36px #f59e0b, 0 0 55px rgba(244, 114, 182, 0.5);
+            animation: flameFlicker 1.3s infinite ease-in-out;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .candle-flame.extinguished {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.1) translateY(-12px);
+            animation: none;
+        }
+
+        /* კვამლის ანიმაცია */
+        @keyframes smokePuff {
+            0% { opacity: 0.85; transform: translateX(-50%) translateY(0) scale(0.6); }
+            100% { opacity: 0; transform: translateX(-25%) translateY(-42px) scale(2.1); }
+        }
+
+        .candle-smoke {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 241, 242, 0.65);
+            border-radius: 50%;
+            filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .candle-smoke.puff {
+            animation: smokePuff 1.7s ease-out forwards;
+        }
+
+        /* Flip Card კომპლიმენტებისთვის */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 138px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .flip-card-front {
+            background: rgba(255, 240, 245, 0.06);
+            border: 1px solid rgba(251, 207, 232, 0.22);
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.26), rgba(245, 208, 138, 0.18));
+            border: 1px solid rgba(245, 208, 138, 0.45);
+        }
+
+        /* ფენების გამოჩენის ანიმაცია */
+        .fade-in-up {
+            animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-pink-400/30 selection:text-pink-100">
+
+    <!-- მოციმციმე ნაწილაკების და გულების ფონი -->
+    <div id="ambient-particles" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- კონფეტის Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ზედა პანელი: სატესტო ბანერი (მხოლოდ საბასთვის) და მუსიკის ღილაკი -->
+    <div class="fixed top-4 left-0 right-0 z-40 px-4 max-w-lg mx-auto flex items-center justify-between gap-2">
+        <!-- სატესტო რეჟიმის ბანერი (დამალულია სანამ საბა არ გაააქტიურებს) -->
+        <div id="preview-banner" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs backdrop-blur-md shadow-lg">
+            <span>👁️ სატესტო რეჟიმი</span>
+            <button id="toggle-lock-view-btn" onclick="togglePreviewState()" class="underline font-semibold hover:text-white ml-1">
+                ბლოკის ნახვა
+            </button>
+        </div>
+
+        <div class="ml-auto">
+            <button id="music-btn" onclick="toggleMusic()" class="soft-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-pink-100 hover:bg-white/15 transition flex items-center gap-2 shadow-lg">
+                <span id="music-icon">🎵</span>
+                <span id="music-text">მუსიკა</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- მთავარი კონტეინერი -->
+    <main class="relative z-10 w-full max-w-lg mx-auto my-14">
+
+        <!-- ========================================================== -->
+        <!-- ეტაპი 0: დალუქული კონვერტი და 23:00 საათის მკაცრი ბლოკი    -->
+        <!-- ========================================================== -->
+        <section id="locked-screen" class="luxury-card rounded-[2rem] p-7 sm:p-10 text-center fade-in-up">
+            <!-- ზედა სტატუსი -->
+            <div id="lock-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-300/30 text-pink-200 text-xs font-medium mb-6">
+                <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+                <span>29 ნოემბერი • 23:00</span>
+            </div>
+
+            <!-- ოქროსფერი ცვილის ბეჭდით დალუქული კონვერტი -->
+            <div class="animate-gentle-float my-4 flex justify-center">
+                <div class="relative w-36 h-28 rounded-2xl bg-gradient-to-br from-rose-200/20 via-pink-300/15 to-amber-200/20 border border-pink-200/30 shadow-2xl flex items-center justify-center">
+                    <!-- კონვერტის ხაზები -->
+                    <svg class="absolute inset-0 w-full h-full text-pink-200/25" viewBox="0 0 144 112" fill="none">
+                        <path d="M2 2L72 62L142 2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M2 110L52 62" stroke="currentColor" stroke-width="1.2"/>
+                        <path d="M142 110L92 62" stroke="currentColor" stroke-width="1.2"/>
+                    </svg>
+                    <!-- ცენტრალური ოქროს ბეჭედი -->
+                    <div class="animate-seal relative z-10 w-14 h-14 rounded-full bg-gradient-to-tr from-amber-500 via-amber-300 to-yellow-200 flex items-center justify-center text-[#2d162c] font-bold text-xl shadow-lg border-2 border-amber-100">
+                        🎁
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="serif-ka text-3xl sm:text-4xl font-bold bg-gradient-to-r from-pink-100 via-amber-100 to-rose-200 bg-clip-text text-transparent mt-5 mb-2">
+                ნინისთვის 🎁
+            </h1>
+
+            <p id="lock-subtitle" class="text-pink-100/85 text-sm sm:text-base mb-7 leading-relaxed">
+                ეს საჩუქარი ზუსტად <span class="text-amber-200 font-semibold">23:00-ზე</span> გაიხსნება ✨
+            </p>
+
+            <!-- ცოცხალი უკუთვლის ტაიმერი -->
+            <div id="countdown-grid" class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-6">
+                <div class="rounded-2xl bg-black/25 border border-pink-200/15 p-3">
+                    <div id="cd-hours" class="text-2xl sm:text-3xl font-bold text-amber-200 tabular-nums">00</div>
+                    <div class="text-[11px] text-pink-200/70 mt-0.5">საათი</div>
+                </div>
+                <div class="rounded-2xl bg-black/25 border border-pink-200/15 p-3">
+                    <div id="cd-minutes" class="text-2xl sm:text-3xl font-bold text-pink-200 tabular-nums">00</div>
+                    <div class="text-[11px] text-pink-200/70 mt-0.5">წუთი</div>
+                </div>
+                <div class="rounded-2xl bg-black/25 border border-pink-200/15 p-3">
+                    <div id="cd-seconds" class="text-2xl sm:text-3xl font-bold text-rose-200 tabular-nums">00</div>
+                    <div class="text-[11px] text-pink-200/70 mt-0.5">წამი</div>
+                </div>
+            </div>
+
+            <!-- დაკეტილი მდგომარეობის მინიშნება -->
+            <div id="locked-hint" class="text-xs text-pink-200/60 bg-white/5 rounded-xl py-2.5 px-4 border border-white/10">
+                🔒 მოთმინება... ჯადოსნური წამი ძალიან ახლოსაა
+            </div>
+
+            <!-- გახსნის ღილაკი (ჩნდება მხოლოდ 23:00-ზე ან სატესტო რეჟიმში) -->
+            <button id="open-gift-btn" onclick="openGiftExperience()" class="hidden w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:brightness-110 text-white font-semibold text-base sm:text-lg shadow-[0_10px_35px_rgba(244,114,182,0.45)] transition transform active:scale-95 flex items-center justify-center gap-2">
+                <span>გახსენი საჩუქარი</span>
+                <span>💌</span>
+            </button>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- გახსნილი საჩუქარი: ნაბიჯი 1 -> ნაბიჯი 2 -> ფინალი (ტორტი)   -->
+        <!-- ========================================================== -->
+        <div id="gift-content" class="hidden space-y-6">
+
+            <!-- ნაბიჯი 1: მთავარი მისალოცი წერილი -->
+            <section class="luxury-card rounded-[2rem] p-6 sm:p-9 relative overflow-hidden fade-in-up">
+                <div class="absolute -top-20 -right-20 w-48 h-48 bg-pink-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-amber-300/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="flex items-center justify-between mb-5">
+                    <span class="text-xs font-medium px-3.5 py-1 rounded-full bg-amber-300/15 text-amber-200 border border-amber-300/30">
+                        23:00 • განსაკუთრებული დღე ✨
+                    </span>
+                    <span class="text-xl">🥂</span>
+                </div>
+
+                <h2 class="serif-ka text-2xl sm:text-3xl font-bold text-pink-100 mb-5 leading-snug">
+                    გილოცავ დაბადების დღეს, ნინი! ✨
+                </h2>
+
+                <!-- საბას მთავარი ტექსტი (ზუსტი სიტყვებით და გამართული პუნქტუაციით) -->
+                <p class="text-rose-50/95 text-[15px] sm:text-base leading-[1.85] font-normal">
+                    გილოცავ, ნინი, დაბადების დღეს, ულამაზესო, უსაყვარლესო და უთბილესო ადამიანო! სულ ჯანმრთელად, ბედნიერად და გახარებულად ყოფილიყავი მთელი ცხოვრება. სულ ესეთი უმაგრესი ადამიანი ყოფილიყავი, ცხოვრებაში ყველაფერი საუკეთესო აგსრულდებოდეს, რაც შენს ლამაზ გულს უნდა და შენს ოჯახს უნდა. მინდა მთელი გულით მოგილოცო და სულ ესე ბედნიერად მომელოცოს ყოველი დაბადების დღე — და არა მარტო მომელოცოს, ყველა შენი წარმატება გამეზიარებინოს და სულ ბედნიერად ყოფილიყავი!
+                </p>
+            </section>
+
+            <!-- ნაბიჯი 2: 3 ინტერაქციული ბარათი -->
+            <section class="luxury-card rounded-[2rem] p-5 sm:p-7 fade-in-up" style="animation-delay: 0.15s;">
+                <h3 class="text-center text-sm font-medium text-amber-200/90 mb-4">
+                    დააჭირე თითოეულ ბარათს 💫
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- ბარათი 1 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-2xl mb-1.5">✨</span>
+                                <span class="text-sm font-semibold text-pink-100">შენი ღიმილი</span>
+                                <span class="text-[11px] text-pink-200/60 mt-1">დააჭირე</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-[13px] text-white leading-relaxed font-medium">
+                                    შენი ღიმილი ყველაზე ჩვეულებრივ დღესაც კი განსაკუთრებულს ხდის.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ბარათი 2 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-2xl mb-1.5">🌸</span>
+                                <span class="text-sm font-semibold text-pink-100">შენი სითბო</span>
+                                <span class="text-[11px] text-pink-200/60 mt-1">დააჭირე</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-[13px] text-white leading-relaxed font-medium">
+                                    შენნაირი თბილი და გულწრფელი ადამიანები სამყაროს ბევრად უკეთესს ხდიან.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ბარათი 3 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-2xl mb-1.5">🌟</span>
+                                <span class="text-sm font-semibold text-pink-100">შენი მომავალი</span>
+                                <span class="text-[11px] text-pink-200/60 mt-1">დააჭირე</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-[13px] text-white leading-relaxed font-medium">
+                                    წინ უამრავი ბედნიერი დღე და დიდი წარმატება გელოდება!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ნაბიჯი 3 (ფინალი): საბას დასკვნითი სიტყვები და სანთლის ჩაქრობა -->
+            <section class="luxury-card rounded-[2rem] p-6 sm:p-9 text-center relative overflow-hidden fade-in-up" style="animation-delay: 0.3s;">
+                <!-- ზუსტი დასკვნითი ტექსტი უშუალოდ ტორტის წინ -->
+                <p class="serif-ka text-base sm:text-lg text-pink-100 leading-relaxed mb-2">
+                    „ახლა კი ჩააქრე სანთელი და სურვილი ჩაიფიქრე — ეს ჩემი ჯადოსნური საჩუქარია, რომელიც აგისრულდება.“
+                </p>
+                <p class="text-amber-200 font-semibold text-sm sm:text-base mb-8">
+                    სიყვარულით, საბა ❤️
+                </p>
+
+                <!-- ინტერაქციული სადღესასწაულო ტორტი -->
+                <div onclick="blowCandle()" class="relative mx-auto w-56 h-48 flex flex-col items-center justify-end cursor-pointer select-none my-2 group">
+                    
+                    <!-- ერთი ჯადოსნური სანთელი ცენტრში -->
+                    <div class="relative w-4 h-14 bg-gradient-to-b from-amber-100 via-pink-200 to-pink-400 rounded-t-md shadow-md z-20 mb-0.5">
+                        <!-- სანთლის ზოლები -->
+                        <div class="w-full h-1.5 bg-amber-300/60 mt-3"></div>
+                        <div class="w-full h-1.5 bg-amber-300/60 mt-3"></div>
+                        <!-- ალის და კვამლის ელემენტები -->
+                        <div id="main-flame" class="candle-flame"></div>
+                        <div id="main-smoke" class="candle-smoke"></div>
+                    </div>
+
+                    <!-- ტორტის ზედა იარუსი -->
+                    <div class="relative w-36 h-14 bg-gradient-to-r from-rose-300 via-pink-300 to-rose-300 rounded-t-2xl shadow-lg z-10 overflow-hidden border-t border-white/50">
+                        <div class="absolute top-0 left-0 right-0 h-4 bg-amber-50/95 rounded-b-xl"></div>
+                        <div class="flex justify-around pt-5 text-xs">
+                            <span>🍓</span><span>✨</span><span>🍓</span>
+                        </div>
+                    </div>
+
+                    <!-- ტორტის ქვედა იარუსი -->
+                    <div class="relative w-48 h-16 bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 rounded-t-xl rounded-b-lg shadow-2xl z-10 border-t border-white/30 flex items-center justify-center">
+                        <div class="w-full h-2 bg-amber-200/80"></div>
+                    </div>
+
+                    <!-- თეფში -->
+                    <div class="w-56 h-3.5 bg-gradient-to-r from-amber-100/70 via-white to-amber-100/70 rounded-full shadow-xl"></div>
+                </div>
+
+                <!-- ღილაკი სანთლის ჩასაქრობად -->
+                <div class="mt-6">
+                    <button id="blow-candle-btn" onclick="blowCandle()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400/25 to-pink-500/25 hover:from-amber-400/35 hover:to-pink-500/35 border border-amber-200/40 text-amber-100 text-sm sm:text-base font-medium transition transform active:scale-95 shadow-lg">
+                        🕯️ დააჭირე სანთელს ჩასაქრობად
+                    </button>
+
+                    <!-- დადასტურება ჩაქრობის შემდეგ -->
+                    <div id="wish-confirmed-box" class="hidden space-y-4 fade-in-up">
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-500/20 via-amber-400/15 to-pink-500/20 border border-amber-200/40 text-amber-100 text-sm sm:text-base font-medium">
+                            ✨ სურვილი ჩაფიქრებულია! აუცილებლად აგისრულდება, ნინი! 🎉
+                        </div>
+                        <button onclick="launchCelebrationConfetti()" class="px-5 py-2.5 rounded-xl soft-pill hover:bg-white/15 text-pink-200 text-xs sm:text-sm font-medium transition active:scale-95">
+                            🎊 კიდევ ფეიერვერკი
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- შეუმჩნეველი სატესტო ღილაკი ქვედა მარჯვენა კუთხეში (მხოლოდ საბასთვის) -->
+    <button id="secret-tester-trigger" onclick="activatePreviewMode()" title="სატესტო რეჟიმი" class="fixed bottom-3 right-3 z-40 w-8 h-8 rounded-full flex items-center justify-center text-xs text-pink-200 opacity-25 hover:opacity-80 transition">
+        🔒
+    </button>
+
+    <script>
+        // ==========================================================
+        // 1. სამიზნე დრო: 2026 წლის 29 ნოემბერი, 23:00 (თბილისის დრო, GMT+4)
+        // ==========================================================
+        const TARGET_TIME = new Date('2026-11-29T23:00:00+04:00').getTime();
+
+        let isPreviewMode = false;
+        let isViewingUnlockedInPreview = false;
+        let isTimeUnlocked = false;
+
+        // URL პარამეტრის შემოწმება (?preview=1)
+        if (new URLSearchParams(window.location.search).get('preview') === '1') {
+            isPreviewMode = true;
+            isViewingUnlockedInPreview = true;
+        }
+
+        function activatePreviewMode() {
+            isPreviewMode = true;
+            isViewingUnlockedInPreview = true;
+            document.getElementById('preview-banner').classList.remove('hidden');
+            document.getElementById('preview-banner').classList.add('flex');
+            updateLockUI();
+        }
+
+        function togglePreviewState() {
+            isViewingUnlockedInPreview = !isViewingUnlockedInPreview;
+            const btn = document.getElementById('toggle-lock-view-btn');
+            if (isViewingUnlockedInPreview) {
+                btn.textContent = 'ბლოკის ნახვა';
+            } else {
+                btn.textContent = 'გახსნილის ნახვა';
+                // დაბრუნება დაკეტილ ეკრანზე
+                document.getElementById('gift-content').classList.add('hidden');
+                document.getElementById('locked-screen').classList.remove('hidden');
+            }
+            updateLockUI();
+        }
+
+        function updateLockUI() {
+            const now = Date.now();
+            const diff = TARGET_TIME - now;
+            isTimeUnlocked = diff <= 0;
+
+            const canUnlock = isTimeUnlocked || (isPreviewMode && isViewingUnlockedInPreview);
+
+            const countdownGrid = document.getElementById('countdown-grid');
+            const lockedHint = document.getElementById('locked-hint');
+            const openBtn = document.getElementById('open-gift-btn');
+            const lockSubtitle = document.getElementById('lock-subtitle');
+
+            if (!isTimeUnlocked) {
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            if (canUnlock) {
+                countdownGrid.classList.add('hidden');
+                lockedHint.classList.add('hidden');
+                openBtn.classList.remove('hidden');
+                lockSubtitle.innerHTML = isTimeUnlocked
+                    ? 'საათმა ჩამოჰკრა <span class="text-amber-200 font-semibold">23:00</span>! შენი საჩუქარი მზადაა ✨'
+                    : 'სატესტო რეჟიმი აქტიურია — შეგიძლია გახსნა და შეამოწმო ✨';
+            } else {
+                countdownGrid.classList.remove('hidden');
+                lockedHint.classList.remove('hidden');
+                openBtn.classList.add('hidden');
+                lockSubtitle.innerHTML = 'ეს საჩუქარი ზუსტად <span class="text-amber-200 font-semibold">23:00-ზე</span> გაიხსნება ✨';
+            }
+        }
+
+        // საჩუქრის კონვერტის გახსნა
+        function openGiftExperience() {
+            document.getElementById('locked-screen').classList.add('hidden');
+            document.getElementById('gift-content').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // მუსიკის რბილად ჩართვა თუ მომხმარებელს არ გაუთიშავს
+            if (!isMusicPlaying && !userMutedMusic) {
+                startMusicBox();
+            }
+        }
+
+        // ==========================================================
+        // 2. სანთლის ჩაქრობა და ფეიერვერკი
+        // ==========================================================
+        let candleExtinguished = false;
+
+        function blowCandle() {
+            if (candleExtinguished) return;
+            candleExtinguished = true;
+
+            document.getElementById('main-flame').classList.add('extinguished');
+            document.getElementById('main-smoke').classList.add('puff');
+
+            document.getElementById('blow-candle-btn').classList.add('hidden');
+            document.getElementById('wish-confirmed-box').classList.remove('hidden');
+
+            launchCelebrationConfetti();
+        }
+
+        // ==========================================================
+        // 3. ფონის მოციმციმე ნაწილაკები და პატარა გულები
+        // ==========================================================
+        function initAmbientParticles() {
+            const container = document.getElementById('ambient-particles');
+            const symbols = ['✨', '🤍', '🌸', '•', '•'];
+            for (let i = 0; i < 36; i++) {
+                const el = document.createElement('div');
+                const sym = symbols[i % symbols.length];
+                el.textContent = sym;
+                el.style.position = 'absolute';
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.top = `${Math.random() * 100}%`;
+                el.style.fontSize = sym === '•' ? `${Math.random() * 10 + 8}px` : `${Math.random() * 10 + 10}px`;
+                el.style.color = i % 2 === 0 ? '#fbcfe8' : '#fde68a';
+                el.style.opacity = '0.35';
+                el.style.animation = `floatParticle ${Math.random() * 4 + 3.5}s infinite ease-in-out`;
+                el.style.animationDelay = `${Math.random() * 4}s`;
+                container.appendChild(el);
+            }
+        }
+
+        // ==========================================================
+        // 4. ნაზი მუსიკალური ზარდახშა (Web Audio API)
+        // ==========================================================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let userMutedMusic = false;
+        let melodyTimer = null;
+
+        const happyBirthdayNotes = [
+            { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.42 }, { f: 293.66, d: 0.85 },
+            { f: 261.63, d: 0.85 }, { f: 349.23, d: 0.85 }, { f: 329.63, d: 1.5 },
+
+            { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.42 }, { f: 293.66, d: 0.85 },
+            { f: 261.63, d: 0.85 }, { f: 392.00, d: 0.85 }, { f: 349.23, d: 1.5 },
+
+            { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.42 }, { f: 523.25, d: 0.85 },
+            { f: 440.00, d: 0.85 }, { f: 349.23, d: 0.85 }, { f: 329.63, d: 0.85 },
+            { f: 293.66, d: 1.5 },
+
+            { f: 466.16, d: 0.42 }, { f: 466.16, d: 0.42 }, { f: 440.00, d: 0.85 },
+            { f: 349.23, d: 0.85 }, { f: 392.00, d: 0.85 }, { f: 349.23, d: 1.7 }
+        ];
+
+        function playMusicBoxNote(freq, dur) {
+            if (!audioCtx || !isMusicPlaying) return;
+            const now = audioCtx.currentTime;
+
+            // ძირითადი ტონი + რბილი ობერტონი მუსიკალური ზარდახშის ეფექტისთვის
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, now);
+
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.setValueAtTime(0.18, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.085, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.35);
+
+            osc1.connect(gain);
+            osc2.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + dur * 1.4);
+            osc2.stop(now + dur * 1.4);
+        }
+
+        function startMusicBox() {
+            if (isMusicPlaying) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            isMusicPlaying = true;
+            document.getElementById('music-icon').textContent = '⏸';
+            document.getElementById('music-text').textContent = 'პაუზა';
+
+            let idx = 0;
+            function stepMelody() {
+                if (!isMusicPlaying) return;
+                const note = happyBirthdayNotes[idx];
+                playMusicBoxNote(note.f, note.d);
+                idx = (idx + 1) % happyBirthdayNotes.length;
+                melodyTimer = setTimeout(stepMelody, note.d * 680);
+            }
+            stepMelody();
+        }
+
+        function stopMusicBox() {
+            isMusicPlaying = false;
+            clearTimeout(melodyTimer);
+            document.getElementById('music-icon').textContent = '🎵';
+            document.getElementById('music-text').textContent = 'მუსიკა';
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                userMutedMusic = true;
+                stopMusicBox();
+            } else {
+                userMutedMusic = false;
+                startMusicBox();
+            }
+        }
+
+        // ==========================================================
+        // 5. კონფეტი და მფრინავი გულები (Canvas)
+        // ==========================================================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiItems = [];
+        let confettiAnimId = null;
+
+        function resizeConfettiCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function launchCelebrationConfetti() {
+            const palette = ['#f472b6', '#fde047', '#fda4af', '#f5d08a', '#ffffff', '#e879f9'];
+            for (let i = 0; i < 110; i++) {
+                confettiItems.push({
+                    x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
+                    y: canvas.height * 0.62,
+                    vx: (Math.random() - 0.5) * 13,
+                    vy: (Math.random() - 1) * 15 - 3,
+                    size: Math.random() * 8 + 5,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    isHeart: i % 4 === 0,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 9,
+                    alpha: 1
+                });
+            }
+            if (!confettiAnimId) {
+                renderConfetti();
+            }
+        }
+
+        function drawHeart(ctx, size) {
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.3, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.3, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function renderConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = confettiItems.length - 1; i >= 0; i--) {
+                const p = confettiItems[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.26;
+                p.vx *= 0.99;
+                p.rot += p.rotSpeed;
+                p.alpha -= 0.0075;
+
+                if (p.alpha <= 0 || p.y > canvas.height + 30) {
+                    confettiItems.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+
+                if (p.isHeart) {
+                    drawHeart(ctx, p.size * 1.3);
+                } else {
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                }
+                ctx.restore();
+            }
+
+            if (confettiItems.length > 0) {
+                confettiAnimId = requestAnimationFrame(renderConfetti);
+            } else {
+                confettiAnimId = null;
+            }
+        }
+
+        // ==========================================================
+        // ინიციალიზაცია
+        // ==========================================================
+        window.onload = function () {
+            initAmbientParticles();
+            if (isPreviewMode) {
+                document.getElementById('preview-banner').classList.remove('hidden');
+                document.getElementById('preview-banner').classList.add('flex');
+            }
+            updateLockUI();
+            setInterval(updateLockUI, 1000);
+        };
+    </script>
+</body>
+</html>
